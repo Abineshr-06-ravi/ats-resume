@@ -7,6 +7,9 @@ app = Flask(__name__)
 UPLOAD_FOLDER = os.path.join("static", "uploads")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+@app.route('/')
+def home():
+    return render_template('resume.html')
 
 
 def text_to_list(text):

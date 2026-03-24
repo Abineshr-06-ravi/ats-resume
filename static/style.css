@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef4fb;
+    color: #222;
+    line-height: 1.6;
+}
+
+.form-wrapper,
+.resume-wrapper {
+    width: 100%;
+    padding: 30px 15px;
+}
+
+.form-card,
+.resume-card {
+    max-width: 950px;
+    margin: auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    border-top: 6px solid #1f6fd6;
+}
+
+h1 {
+    font-size: 32px;
+    color: #114b9b;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    margin-bottom: 25px;
+    color: #555;
+    font-size: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #163d73;
+    font-size: 15px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #c8d8ee;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 18px;
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #1f6fd6;
+}
+
+button {
+    background: #1f6fd6;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1557ad;
+}
+
+.resume-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    border-bottom: 3px solid #1f6fd6;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+}
+
+.header-left p {
+    margin-top: 5px;
+    font-size: 15px;
+}
+
+.header-right img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #1f6fd6;
+}
+
+.section {
+    margin-top: 22px;
+}
+
+.section h2 {
+    font-size: 22px;
+    color: #114b9b;
+    margin-bottom: 8px;
+    border-left: 5px solid #1f6fd6;
+    padding-left: 10px;
+    font-weight: bold;
+}
+
+.section p {
+    font-size: 15px;
+    color: #222;
+    text-align: justify;
+}
+
+ul {
+    margin-left: 20px;
+    margin-top: 8px;
+}
+
+li {
+    margin-bottom: 8px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.section ul {
+    list-style-type: disc;
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resume-header {
+        flex-direction: column;
+    }
+
+    .header-right img {
+        width: 110px;
+        height: 110px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .section h2 {
+        font-size: 20px;
+    }
+}

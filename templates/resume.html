@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Friendly Resume Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .print-note {
+            max-width: 950px;
+            margin: 20px auto 0;
+            background: #fff7e6;
+            border-left: 5px solid #f0ad4e;
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .action-buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .print-btn {
+            background: #1f6fd6;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .print-btn:hover {
+            background: #1557ad;
+        }
+
+        .suggest-box {
+            background: #f4f8ff;
+            border-left: 5px solid #1f6fd6;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-top: 18px;
+            margin-bottom: 10px;
+        }
+
+        .suggest-box h3 {
+            color: #114b9b;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .suggest-box p {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        .suggest-box ul {
+            margin-left: 20px;
+            margin-top: 5px;
+        }
+
+        @media print {
+            .print-note,
+            .edit-section,
+            .action-buttons,
+            .suggest-box {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+            }
+
+            .resume-card {
+                box-shadow: none;
+                border-top: none;
+                margin: 0;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+{% if not data %}
+<div class="form-wrapper">
+    <div class="form-card">
+        <h1>ATS Friendly Resume Generator</h1>
+        <p class="subtitle">Create a clean and professional ATS-friendly resume</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="action" value="generate">
+
+            <div class="grid">
+                <div>
+                    <label>Full Name</label>
+                    <input type="text" name="name" required>
+                </div>
+
+                <div>
+                    <label>Phone Number</label>
+                    <input type="text" name="phone" required>
+                </div>
+
+                <div>
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+                </div>
+
+                <div>
+                    <label>Address</label>
+                    <input type="text" name="address">
+                </div>
+
+                <div>
+                    <label>Degree / Department</label>
+                    <input type="text" name="degree" required>
+                </div>
+
+                <div>
+                    <label>Preferred Role</label>
+                    <input type="text" name="role" required>
+                </div>
+
+                <div>
+                    <label>Target Company</label>
+                    <input type="text" name="company" required>
+                </div>
+
+                <div>
+                    <label>Photo Upload (Optional)</label>
+                    <input type="file" name="photo" accept="image/*">
+                </div>
+            </div>
+
+            <label>Skills (enter one per line)</label>
+            <textarea name="skills" rows="4" placeholder="Python&#10;SQL&#10;Excel&#10;Power BI"></textarea>
+
+            <label>Education</label>
+            <textarea name="education" rows="4" placeholder="B.Sc Computer Science - XYZ College - 2023 to 2026"></textarea>
+
+            <label>CGPA / Percentage</label>
+            <input type="text" name="cgpa" placeholder="Example: 8.5 CGPA / 85%">
+
+            <label>Internship (enter one per line)</label>
+            <textarea name="internship" rows="4" placeholder="Data Visualization Internship - Tata&#10;Business Analysis Internship - Deloitte"></textarea>
+
+            <label>Projects (enter one per line)</label>
+            <textarea name="projects" rows="4" placeholder="Customer Data Dashboard - Power BI&#10;Rule-Based Chatbot - Python"></textarea>
+
+            <label>Extra Links (enter one per line)</label>
+            <textarea name="extra_links" rows="3" placeholder="LinkedIn: https://...&#10;GitHub: https://...&#10;Portfolio: https://..."></textarea>
+
+            <button type="submit">Generate Resume</button>
+        </form>
+    </div>
+</div>
+
+{% else %}
+
+{% if print_view %}
+<div class="print-note">
+    <strong>Save as PDF:</strong> On desktop, press <strong>Ctrl + P</strong> and choose <strong>Save as PDF</strong>.
+    On mobile, open the browser menu and choose <strong>Print</strong> or <strong>Save as PDF</strong>.
+</div>
+{% endif %}
+
+<div class="resume-wrapper">
+    <div class="resume-card">
+
+        <div class="resume-header">
+            <div class="header-left">
+                <h1>{{ data.name }}</h1>
+                <p><strong>Phone:</strong> {{ data.phone }}</p>
+                <p><strong>Email:</strong> {{ data.email }}</p>
+                {% if data.address %}
+                <p><strong>Address:</strong> {{ data.address }}</p>
+                {% endif %}
+            </div>
+
+            {% if data.photo %}
+            <div class="header-right">
+                <img src="{{ url_for('static', filename='uploads/' + data.photo) }}" alt="Profile Photo">
+            </div>
+            {% endif %}
+        </div>
+
+        {% if not print_view and data.suggested_skills %}
+        <div class="suggest-box">
+            <h3>Suggested Skills for {{ data.role }}</h3>
+            <p>You can use these ideas in your skills section if they match your profile:</p>
+            <ul>
+                {% for skill in data.suggested_skills %}
+                <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        {% if data.extra_links %}
+        <div class="section">
+            <h2>Links</h2>
+            <ul>
+                {% for link in data.extra_links %}
+                <li>{{ link }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <div class="section">
+            <h2>Professional Summary</h2>
+            <p>{{ data.summary }}</p>
+        </div>
+
+        {% if data.skills %}
+        <div class="section">
+            <h2>Skills</h2>
+            <ul>
+                {% for skill in data.skills %}
+                <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <div class="section">
+            <h2>Education</h2>
+            <p>{{ data.education }}</p>
+            {% if data.cgpa %}
+            <p><strong>CGPA / Percentage:</strong> {{ data.cgpa }}</p>
+            {% endif %}
+        </div>
+
+        {% if data.internship %}
+        <div class="section">
+            <h2>Internship</h2>
+            <ul>
+                {% for item in data.internship %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        {% if data.projects %}
+        <div class="section">
+            <h2>Projects</h2>
+            <ul>
+                {% for item in data.projects %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <div class="section">
+            <h2>Career Objective</h2>
+            <p>{{ data.objective }}</p>
+        </div>
+
+        {% if not print_view %}
+        <div class="section edit-section" style="margin-top: 30px;">
+            <h2>Edit Generated Content</h2>
+
+            <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="action" value="edit">
+                <input type="hidden" name="existing_photo" value="{{ data.photo }}">
+
+                <div class="grid">
+                    <div>
+                        <label>Full Name</label>
+                        <input type="text" name="name" value="{{ data.name }}" required>
+                    </div>
+
+                    <div>
+                        <label>Phone Number</label>
+                        <input type="text" name="phone" value="{{ data.phone }}" required>
+                    </div>
+
+                    <div>
+                        <label>Email</label>
+                        <input type="email" name="email" value="{{ data.email }}" required>
+                    </div>
+
+                    <div>
+                        <label>Address</label>
+                        <input type="text" name="address" value="{{ data.address }}">
+                    </div>
+
+                    <div>
+                        <label>Degree / Department</label>
+                        <input type="text" name="degree" value="{{ data.degree }}" required>
+                    </div>
+
+                    <div>
+                        <label>Preferred Role</label>
+                        <input type="text" name="role" value="{{ data.role }}" required>
+                    </div>
+
+                    <div>
+                        <label>Target Company</label>
+                        <input type="text" name="company" value="{{ data.company }}" required>
+                    </div>
+
+                    <div>
+                        <label>Change Photo (Optional)</label>
+                        <input type="file" name="photo" accept="image/*">
+                    </div>
+                </div>
+
+                <label>Professional Summary</label>
+                <textarea name="summary" rows="5">{{ data.summary }}</textarea>
+
+                <label>Skills (enter one per line)</label>
+                <textarea name="skills" rows="4">{{ data.skills_text }}</textarea>
+
+                <label>Education</label>
+                <textarea name="education" rows="4">{{ data.education }}</textarea>
+
+                <label>CGPA / Percentage</label>
+                <input type="text" name="cgpa" value="{{ data.cgpa }}">
+
+                <label>Internship (enter one per line)</label>
+                <textarea name="internship" rows="4">{{ data.internship_text }}</textarea>
+
+                <label>Projects (enter one per line)</label>
+                <textarea name="projects" rows="4">{{ data.projects_text }}</textarea>
+
+                <label>Extra Links (enter one per line)</label>
+                <textarea name="extra_links" rows="3">{{ data.extra_links_text }}</textarea>
+
+                <label>Career Objective</label>
+                <textarea name="objective" rows="5">{{ data.objective }}</textarea>
+
+                <button type="submit">Update Resume</button>
+            </form>
+        </div>
+
+        <div class="action-buttons">
+            <form method="POST" action="/print_resume" target="_blank">
+                <input type="hidden" name="name" value="{{ data.name }}">
+                <input type="hidden" name="phone" value="{{ data.phone }}">
+                <input type="hidden" name="email" value="{{ data.email }}">
+                <input type="hidden" name="address" value="{{ data.address }}">
+                <input type="hidden" name="degree" value="{{ data.degree }}">
+                <input type="hidden" name="role" value="{{ data.role }}">
+                <input type="hidden" name="company" value="{{ data.company }}">
+                <input type="hidden" name="summary" value="{{ data.summary }}">
+                <input type="hidden" name="skills" value="{{ data.skills_text }}">
+                <input type="hidden" name="education" value="{{ data.education }}">
+                <input type="hidden" name="cgpa" value="{{ data.cgpa }}">
+                <input type="hidden" name="internship" value="{{ data.internship_text }}">
+                <input type="hidden" name="projects" value="{{ data.projects_text }}">
+                <input type="hidden" name="extra_links" value="{{ data.extra_links_text }}">
+                <input type="hidden" name="objective" value="{{ data.objective }}">
+                <input type="hidden" name="existing_photo" value="{{ data.photo }}">
+
+                <button type="submit" class="print-btn">Open Clean PDF View</button>
+            </form>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endif %}
+
+</body>
+</html>
